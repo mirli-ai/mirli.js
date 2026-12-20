@@ -1,0 +1,4 @@
+Mirli.js is a modified distribution of Hugging Face Diffusers.js.
+Upstream https://github.com/huggingface/diffusers.js at 074b672a666f2db82276c8a4de3eb312fd61f8f9.
+The audio entry point, model registry and package configuration are Mirli changes.
+Model weights are downloaded separately and retain their own licenses.

@@ -1,3 +1,41 @@
+# Mirli.js
+
+A browser audio fork of [Diffusers.js](https://github.com/huggingface/diffusers.js).
+The original pipelines remain available from `mirli.js`. The browser audio catalogue
+lives in `mirli.js/audio`. Each adapter loads only when requested.
+
+| Model | Runtime | Download | Verification |
+| --- | --- | ---: | --- |
+| Kokoro 82M English | kokoro-js, WASM | 92 MB | Heart voice rendered in Mirli Web |
+| Phonon English | phonon-tts, auto | 65 MB | Experimental |
+| Mirli Synth FX | MiniLM (Apache 2.0) on WASM + nine procedural patches | 24 MB | Experimental, English game and UI prompts |
+| ACE-Step 1.5 Turbo | Diffusers.js, WebGPU | 5.9 GB | Experimental Runware conversion |
+| HTDemucs | ONNX Runtime Web, WASM | 181 MB | Experimental, scientific use only |
+| Stable Audio Open Small | ONNX Runtime Web, WebGPU | 2.1 GB | Experimental |
+| ACE-Step XL Turbo | Diffusers.js, WebGPU | 10.8 GB | Experimental |
+
+```js
+import { models, generate, unload, floatWav } from "mirli.js/audio";
+
+const { id } = models.find(m => m.runtime === "kokoro");
+// Call from a user action after showing the download size.
+const take = await generate(id, { prompt: "Welcome to Mirli.", voice: "af_heart" });
+const wav = new Blob([floatWav(take.samples, take.sampleRate, take.channels)], { type: "audio/wav" });
+await unload(id);
+```
+
+Build with Node 24, `npm ci`, `npm run build` and `npm test`. Use `npm pack` for distribution.
+Use a browser bundler that supports module workers and WebAssembly.
+Each model has its own license linked in the catalogue. Stable Audio is powered by Stability AI.
+See audio/stability-license.txt and audio/Notice.txt before distribution.
+
+For a model-free stereo split, call `splitStereo(left, right, onProgress)` from
+`mirli.js/audio` inside a worker. Pass matching Float32Array channels. The
+interleaved stereo outputs `center` and `sides` separate content by stereo
+placement. They do not identify instruments or require model weights.
+
+## Upstream documentation
+
 # Diffusers.js: local image, video and music generation in your browser
 
 Run diffusion models locally with WebGPU. Diffusers.js brings the
